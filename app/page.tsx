@@ -57,15 +57,15 @@ export default function Home() {
             </p>
 
             {/* CTA BUTTONS */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:gap-6">
-              <BrowseScholarshipsCta className="w-full sm:w-auto text-center bg-white text-black px-6 py-3 rounded-lg font-medium hover:bg-zinc-200 transition" />
+            <div className="grid grid-cols-1 gap-8 pt-2 md:grid-cols-3 md:gap-4">
+              <BrowseScholarshipsCta className="flex h-14 w-full items-center justify-center text-center bg-white text-black px-3 rounded-lg font-medium hover:bg-zinc-200 transition" />
 
-              <div className="flex flex-col items-center w-full sm:w-auto text-center">
-                <span className="mb-2 text-xs text-zinc-400">Feature coming soon</span>
+              <div className="relative w-full text-center">
+                <span className="absolute bottom-full left-0 mb-1 w-full text-center text-xs text-zinc-500">Feature coming soon</span>
 
                 <Link
                   href="/login"
-                  className="w-full sm:w-auto text-center border border-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-black transition"
+                  className="flex h-14 w-full items-center justify-center text-center border border-white px-3 rounded-lg font-medium opacity-45 hover:opacity-65 focus-visible:opacity-100 transition"
                 >
                   Login to Personalize
                 </Link>
@@ -73,7 +73,7 @@ export default function Home() {
 
               <Link
                 href="/about"
-                className="w-full sm:w-auto text-center border border-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-black transition"
+                className="flex h-14 w-full items-center justify-center text-center border border-white px-3 rounded-lg font-medium hover:bg-white hover:text-black transition"
               >
                 About Us
               </Link>

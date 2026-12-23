@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const dropCount = 20;
 const animationName = "moneyRainFall";
@@ -19,7 +19,7 @@ const createDrops = () =>
 
 export default function MoneyRain() {
   const [active, setActive] = useState(true);
-  const drops = useMemo(createDrops, []);
+  const [drops] = useState(createDrops);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setActive(false), totalDuration);

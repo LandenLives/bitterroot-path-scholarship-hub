@@ -76,3 +76,62 @@ body {
     opacity: 0;
   }
 }
+
+/* A brief arrival cue, triggered by the landing-page Browse button. */
+.search-arrival-outline {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #22c55e;
+  animation: search-arrival-fade 4.8s ease-out forwards;
+}
+
+.search-arrival-outline rect {
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+}
+
+.search-arrival-track {
+  stroke-width: 1;
+  opacity: 0.25;
+}
+
+.search-arrival-line {
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 24 76;
+  filter: drop-shadow(0 0 4px #22c55e);
+  animation: search-arrival-trace 2.2s linear 2;
+}
+
+@keyframes search-arrival-trace {
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes search-arrival-fade {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.browse-cta-outline {
+  animation: none;
+}
+
+.browse-cta-outline .search-arrival-line {
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-arrival-line {
+    animation: none;
+    stroke-dasharray: none;
+  }
+
+  .search-arrival-outline {
+    animation-timing-function: step-end;
+  }
+}
