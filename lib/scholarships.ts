@@ -46,9 +46,14 @@ const normalizeScholarship = (row: Record<string, unknown>): Scholarship => {
   };
 };
 
-const fetchRawScholarships = async (): Promise<Record<string, unknown>[]> => {
+type ScholarshipFetchOptions = { signal?: AbortSignal; fresh?: boolean };
+
+const fetchRawScholarships = async (
+  options: ScholarshipFetchOptions = {}
+): Promise<Record<string, unknown>[]> => {
   const res = await fetch(SHEET_URL, {
-    next: { revalidate: 60 },
+    signal: options.signal,
+    ...(options.fresh ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
   });
 
   if (!res.ok) {
@@ -56,6 +61,9 @@ const fetchRawScholarships = async (): Promise<Record<string, unknown>[]> => {
   }
 
   const data = await res.json();
+  if (!Array.isArray(data) || data.some((row) => !row || typeof row !== "object" || Array.isArray(row))) {
+    throw new Error("Invalid scholarship data");
+  }
   return data as Record<string, unknown>[];
 };
 
@@ -69,8 +77,8 @@ export const SCHOOL_SPECIFIC_SLUGS = [
   "lolo-school-specific",
 ] as const;
 
-export async function getScholarships(): Promise<Scholarship[]> {
-  const raw = await fetchRawScholarships();
+export async function getScholarships(options: ScholarshipFetchOptions = {}): Promise<Scholarship[]> {
+  const raw = await fetchRawScholarships(options);
 
   return raw
     .map(normalizeScholarship)

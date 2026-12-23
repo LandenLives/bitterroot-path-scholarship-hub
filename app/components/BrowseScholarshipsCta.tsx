@@ -38,11 +38,15 @@ export default function BrowseScholarshipsCta({
   return (
     <Link
       href="/browse"
-      className={className}
+      className={`relative ${className ?? ""}`}
       onClick={handleClick}
       aria-label="Navigate to browse scholarships"
     >
       Browse Scholarships
+      <svg aria-hidden="true" className="search-arrival-outline browse-cta-outline">
+        <rect className="search-arrival-track" x="2" y="2" rx="10" />
+        <rect className="search-arrival-line" x="2" y="2" rx="10" pathLength="100" />
+      </svg>
     </Link>
   );
 }
